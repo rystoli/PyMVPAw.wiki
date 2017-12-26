@@ -1,5 +1,7 @@
 Here we briefly outline the function available in PyMVPAw. These functions all serve the general purpose of multi-variate pattern analyses of functional neuroimaging data (e.g., machine-learning classification analyses, representational similarity analyses).
 
+---
+
 ## Organization
 The functions may be generally organized into several categories:
 1. Data management tools (data transformation, exploration, wrangling, etc.)
@@ -8,9 +10,18 @@ The functions may be generally organized into several categories:
 * Pattern similarity analyses (e.g., representational similarity analyses, trial-by-trial similarity analyses)
 3. Significance testing (e.g., permutation testing, non-parametric cluster thresholding)
 
+---
+
 ### Data management tools
-- load_subj_data(): load subject datasets and attributes (via nifti and sample attribute files, e.g., targets)
-- omit_targets(),select_targets(): slice datasets to focus on specific target conditions
+* load_subj_data(): load subject datasets and attributes (via nifti and sample attribute files, e.g., targets)
+* omit_targets(),select_targets(): slice datasets to focus on specific target conditions
+* mask_dset(): mask PyMVPA dataset with nifti mask
+* plotteRy_Brain(): plot PyMVPA datasets
+* ds2nifti(), datadict2nifti(): write PyMVPA datasets to NIfTI formation
+* sa2csv(): save sample attributes per sample to output CSV file
+* sxs2dset(): save CSV with sample as rows, with sample attributes, and, neural pattern similarity between that sample and the average neural pattern of another target conditions (e.g., how similar is this 'Male' face trial to the average pattern of 'Male'?)
+
+### Analyses
 
 
 Statistical analyses
