@@ -12,7 +12,9 @@ The functions may be generally organized into several categories:
 
 ---
 
-### Data management tools
+# Functions overview
+
+## Data management tools
 * load_subj_data(): load subject datasets and attributes (via nifti and sample attribute files, e.g., targets)
 * omit_targets(),select_targets(): slice datasets to focus on specific target conditions
 * mask_dset(): mask PyMVPA dataset with nifti mask
@@ -21,8 +23,13 @@ The functions may be generally organized into several categories:
 * sa2csv(): save sample attributes per sample to output CSV file
 * sxs2dset(): save CSV with sample as rows, with sample attributes, and, neural pattern similarity between that sample and the average neural pattern of another target conditions (e.g., how similar is this 'Male' face trial to the average pattern of 'Male'?)
 
-### Analyses
+## Analyses
+Analysis functions are formatted in an easily accessible way to navigate. 
+* Functions are organized by ROI (function prefix 'roi_') and searchlight (function prefix 'sl_') application (roi_wraps.py and searchlight_wraps.py)
+* Most analysis algorithms may be applied to single subject datasets (function suffix '_1Ss') or an entire set of subjects simultaneously (function suffix '_nSs')
 
+### Classification analyses
+* roiClass_nSs(),slClass_nSs
 
 Statistical analyses
 - Region-of-interest (ROI) analyses
