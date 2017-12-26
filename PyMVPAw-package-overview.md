@@ -1,4 +1,4 @@
-Here we briefly outline the function available in PyMVPAw. These functions all serve the general purpose of multi-variate pattern analyses of functional neuroimaging data (e.g., machine-learning classification analyses, representational similarity analyses).
+Here we briefly outline the function available in PyMVPAw. These functions all serve the general purpose of multi-variate pattern analyses of functional neuroimaging data (e.g., machine-learning classification analyses, representational similarity analyses). Please note that a more thorough look through the functions is available in the documentation for each function, in their respective .py files. As well, more functions are available there, not documented here.
 
 ---
 
@@ -15,6 +15,7 @@ The functions may be generally organized into several categories:
 # Functions overview
 
 ## Data management tools
+These are organized in (i) data wrangling, (ii) data plotting, and (iii) data writing functions in 'datamanage.py'.
 * load_subj_data(): load subject datasets and attributes (via nifti and sample attribute files, e.g., targets)
 * omit_targets(),select_targets(): slice datasets to focus on specific target conditions
 * mask_dset(): mask PyMVPA dataset with nifti mask
@@ -29,7 +30,8 @@ Analysis functions are formatted in an easily accessible way to navigate.
 * Most analysis algorithms may be applied to single subject datasets (function suffix '_1Ss') or an entire set of subjects simultaneously (function suffix '_nSs')
 
 ### Classification analyses
-* roiClass_nSs(),slClass_nSs
+* roiClass_nSs(),slClass_nSs: perform classification (with your specific classifier and permutation scheme)
+* roiClass_nSs(),slClass_nSs with NFoldPartitionerBWTargets() partitioner: perform classification with training on certain targets, testing on others. This is especially appealing if you hypothesize certain conditions hold information present in other conditions, for instance, is there similar information held when thinking of close objects in the physical world and close others metaphorically in our social lives (Parkinson, Liu, & Wheatley, 2014 - Journal of Neuroscience)?
 
 Statistical analyses
 - Region-of-interest (ROI) analyses
