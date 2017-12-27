@@ -12,8 +12,6 @@ The functions may be generally organized into several categories:
 * Pattern similarity analyses (e.g., representational similarity analyses, trial-by-trial similarity analyses)
 3. Significance testing (e.g., permutation testing, non-parametric cluster thresholding)
 
-*PyMVPAw has a number of functions that wrap analyses to be run on all subjects in a single command, so that analyses may be left to run to completion. In this setup, we first initialize a python environment with this module imported, but importantly, data is loaded as a dictionary where keys are subject IDs and values subject PyMVPA datasets ('datadicts'). The functions with the '_nSs' suffix execute on these 'datadicts' (data dictionaries).*
-
 ---
 
 # Functions overview
@@ -33,6 +31,9 @@ These are organized in (i) data wrangling, (ii) data plotting, and (iii) data wr
 Analysis functions are formatted in an easily accessible way to navigate. 
 * Functions are organized by ROI (function prefix 'roi_') and searchlight (function prefix 'sl_') application (roi_wraps.py and searchlight_wraps.py)
 * Most analysis algorithms may be applied to single subject datasets (function suffix '_1Ss') or an entire set of subjects simultaneously (function suffix '_nSs')
+
+*PyMVPAw has a number of functions that wrap analyses to be run on all subjects in a single command, so that analyses may be left to run to completion. In this setup, we first initialize a python environment with this module imported, but importantly, data is loaded as a dictionary where keys are subject IDs and values subject PyMVPA datasets ('datadicts'). The functions with the '_nSs' suffix execute on these 'datadicts' (data dictionaries).*
+
 
 ### Classification analyses
 * roiClass_nSs(),slClass_nSs: perform classification (with your specific classifier and permutation scheme)
