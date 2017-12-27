@@ -32,8 +32,7 @@ Analysis functions are formatted in an easily accessible way to navigate.
 * Functions are organized by ROI (function prefix 'roi_') and searchlight (function prefix 'sl_') application (roi_wraps.py and searchlight_wraps.py)
 * Most analysis algorithms may be applied to single subject datasets (function suffix '_1Ss') or an entire set of subjects simultaneously (function suffix '_nSs')
 
-*PyMVPAw has a number of functions that wrap analyses to be run on all subjects in a single command, so that analyses may be left to run to completion. In this setup, we first initialize a python environment with this module imported, but importantly, data is loaded as a dictionary where keys are subject IDs and values subject PyMVPA datasets ('datadicts'). The functions with the '_nSs' suffix execute on these 'datadicts' (data dictionaries).*
-
+*NOTE: PyMVPAw has a number of functions that wrap analyses to be run on all subjects in a single command, so that analyses may be left to run to completion. In this setup, we first initialize a python environment with this module imported, but importantly, data is loaded as a dictionary where keys are subject IDs and values subject PyMVPA datasets ('datadicts'). The functions with the '_nSs' suffix execute on these 'datadicts' (data dictionaries).*
 
 ### Classification analyses
 * roiClass_nSs(),slClass_nSs: perform classification (with your specific classifier and permutation scheme)
@@ -45,14 +44,15 @@ Analysis functions are formatted in an easily accessible way to navigate.
 * roiRSA_nSs(), slRSA_m_nSs(): representational similarity analysis, along with options to control for additional similarity models (e.g., via multiple regression)
 ** see ROI wrappers for permutation testing options
 * roi_pairsimRSA_nSs(), sl_pairsimRSA_nSs(): representational similarity analysis, however allowing specification of individual condition-pairs to keep in the model (i.e., if you are not interested in modeling all condition-pairs)
-* roiSxS_nSs(), slSxS_nSs(): 
-* roiBDSM_xSs(), slBDSM_xSs(): 
-* roi_pairsim_nSs(), sl_pairsim_1Ss():
-* slRSA_xSs
-
-Statistical analyses
-- Region-of-interest (ROI) analyses
-- Searchlight (whole-brain) analyses
-3. Multiple-comparisons corrections
+* roi_pairsim_nSs(), sl_pairsim_1Ss(): this method produces the neural-pattern similarity of any specified condition-pairs. This is useful if your hypothesis is certain pairs to be more similar than others. For instance, are insects represented more similar to objects than humans? Univariate analyses, such ANOVA, may be used on these similarity values to ask these questions
+* roiSxS_nSs(), slSxS_nSs(): sample by sample analyses (e.g., trial-by-trial). This algorithm checks whether a trial-by-trial variable (e.g., reaction time, or univariate activity from an ROI) predicts the similarity of that trial's neural pattern to the average neural pattern of any condition. For instance, you may want to see if reaction time predicts how similar the trial's exemplar (e.g., male face) is to the average pattern of another condition (e.g., typical male face neural pattern; e.g., Stolier & Freeman, 2017 - Journal of Neuroscience)
+* roiBDSM_xSs(), slBDSM_xSs(): the behavioral dissimilarity measure checks whether a between-subjects variable predicts the similarity of any neural pattern pair between subjects. For instance, do individuals who believe tomatoes are a vegetable represent tomatoes as closer to vegetables than fruits?
+* slRSA_xSs(): this correlates the neural similarity matrices (RDMs) between subjects across the brain, technically, assessing where in the brain subjects have a similar representational similarity structure (e.g., see Connolly et al., 2012 - Journal of Neuroscience)
 
 
+## Significance testing
+There are several signifiance testing tools readily available in PyMVPAw for multi-variate pattern analyses.
+* roiClass_perm_nSs(), roiRSA_perm_nSs(): RSA and classification permutation testing within ROIs
+* slClassPermTest_1Ss(): estimate null distributions of classification via random shuffling of condition labels
+* Perm_GroupClusterThreshold(): perform non-parametric permutation based cluster thresholding
+** see GroupClusterThreshold_prep() in datamanage.py to prep for this analysis
