@@ -36,7 +36,18 @@ Analysis functions are formatted in an easily accessible way to navigate.
 
 ### Classification analyses
 * roiClass_nSs(),slClass_nSs: perform classification (with your specific classifier and permutation scheme)
+** see ROI wrappers for permutation testing options
 * roiClass_nSs(),slClass_nSs with NFoldPartitionerBWTargets() partitioner: perform classification with training on certain targets, testing on others. This is especially appealing if you hypothesize certain conditions hold information present in other conditions, for instance, is there similar information held when thinking of close objects in the physical world and close others metaphorically in our social lives (Parkinson, Liu, & Wheatley, 2014 - Journal of Neuroscience)?
+** see bwtarg_class_prep() in datamanage.py to prepare data for this analysis
+
+### Similarity-based analyses
+* roiRSA_nSs(), slRSA_m_nSs(): representational similarity analysis, along with options to control for additional similarity models (e.g., via multiple regression)
+** see ROI wrappers for permutation testing options
+* roi_pairsimRSA_nSs(), sl_pairsimRSA_nSs(): representational similarity analysis, however allowing specification of individual condition-pairs to keep in the model (i.e., if you are not interested in modeling all condition-pairs)
+* roiSxS_nSs(), slSxS_nSs(): 
+* roiBDSM_xSs(), slBDSM_xSs(): 
+* roi_pairsim_nSs(), sl_pairsim_1Ss():
+* slRSA_xSs
 
 Statistical analyses
 - Region-of-interest (ROI) analyses
