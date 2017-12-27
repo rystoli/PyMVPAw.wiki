@@ -1,5 +1,8 @@
 Here we briefly outline the function available in PyMVPAw. These functions all serve the general purpose of multi-variate pattern analyses of functional neuroimaging data (e.g., machine-learning classification analyses, representational similarity analyses). Please note that a more thorough look through the functions is available in the documentation for each function, in their respective .py files. As well, more functions are available there, not documented here.
 
+*We use this system by first initializing a python environment with this module imported, but importantly, data loaded as a dictionary where keys are subject IDs and values subject PyMVPA datasets ('datadicts'). Many of these functions are made to operate on these dictionaries and analyze all subjects at once.*
+
+
 ---
 
 ## Organization
