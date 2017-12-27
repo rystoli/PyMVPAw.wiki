@@ -2,9 +2,6 @@
 
 Here we briefly outline the function available in PyMVPAw. These functions all serve the general purpose of multi-variate pattern analyses of functional neuroimaging data (e.g., machine-learning classification analyses, representational similarity analyses). Please note that a more thorough look through the functions is available in the documentation for each function, in their respective .py files. As well, more functions are available there, not documented here.
 
-*We use this system by first initializing a python environment with this module imported, but importantly, data loaded as a dictionary where keys are subject IDs and values subject PyMVPA datasets ('datadicts'). Many of these functions are made to operate on these dictionaries and analyze all subjects at once.*
-
-
 ---
 
 ## Organization
@@ -14,6 +11,8 @@ The functions may be generally organized into several categories:
 * Classification analyses (e.g., support vector machine, between-condition classification)
 * Pattern similarity analyses (e.g., representational similarity analyses, trial-by-trial similarity analyses)
 3. Significance testing (e.g., permutation testing, non-parametric cluster thresholding)
+
+*PyMVPAw has a number of functions that wrap analyses to be run on all subjects in a single command, so that analyses may be left to run to completion. In this setup, we first initialize a python environment with this module imported, but importantly, data is loaded as a dictionary where keys are subject IDs and values subject PyMVPA datasets ('datadicts'). The functions with the '_nSs' suffix execute on these 'datadicts' (data dictionaries).*
 
 ---
 
@@ -25,6 +24,7 @@ These are organized in (i) data wrangling, (ii) data plotting, and (iii) data wr
 * omit_targets(),select_targets(): slice datasets to focus on specific target conditions
 * mask_dset(): mask PyMVPA dataset with nifti mask
 * plotteRy_Brain(): plot PyMVPA datasets
+* roi2ndm_nSs(): acquire neural dissimilarity matrix of target-pairs (RDM) per subject 
 * ds2nifti(), datadict2nifti(): write PyMVPA datasets to NIfTI formation
 * sa2csv(): save sample attributes per sample to output CSV file
 * sxs2dset(): save CSV with sample as rows, with sample attributes, and, neural pattern similarity between that sample and the average neural pattern of another target conditions (e.g., how similar is this 'Male' face trial to the average pattern of 'Male'?)
